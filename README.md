@@ -219,6 +219,7 @@ data = fetch_dataset(name="h2o")
 + file_type: parquet
 + description: Daily energy consumption data from the ASHRAE competition with building metadata and weather data. Long format: one row per building and date.
 + source: Kaggle competition Addison Howard, Chris Balbach, Clayton Miller, Jeff Haberl, Krishnan Gowri, Sohier Dane. (2019). ASHRAE - Great Energy Predictor III. Kaggle. https://www.kaggle.com/c/ashrae-energy-prediction/overview
++ Hugging Face card: huggingface/ashrae_daily/README.md
 
 ### bdg2_daily
 
@@ -230,6 +231,7 @@ data = fetch_dataset(name="h2o")
 + file_type: parquet
 + description: Daily energy consumption data from the Building Data Genome Project 2 with building metadata and weather data. Long format: one row per building and date. https://github.com/buds-lab/building-data-genome-project-2
 + source: Miller, C., Kathirgamanathan, A., Picchetti, B. et al. The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy Predictor III competition. Sci Data 7, 368 (2020). https://doi.org/10.1038/s41597-020-00712-x
++ Hugging Face card: huggingface/bdg2_daily/README.md
 
 ### bdg2_daily_sample
 
@@ -252,6 +254,7 @@ data = fetch_dataset(name="h2o")
 + file_type: parquet
 + description: Hourly energy consumption data from the Building Data Genome Project 2 with building metadata and weather data. Long format: one row per building and timestamp. https://github.com/buds-lab/building-data-genome-project-2
 + source: Miller, C., Kathirgamanathan, A., Picchetti, B. et al. The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy Predictor III competition. Sci Data 7, 368 (2020). https://doi.org/10.1038/s41597-020-00712-x
++ Hugging Face card: huggingface/bdg2_hourly/README.md
 
 ### bdg2_hourly_sample
 
@@ -366,9 +369,19 @@ These files of `data/` are not in the `datasets` registry of skforecast, so `fet
 + `intermittent_demand.csv`: hourly series with intermittent demand (58% of the hours are zero), from 2011-01-01 to 2012-12-31.
 + `visitas_por_dia_web_cienciadedatos_2020_2021.csv`: daily users of cienciadedatos.net from 2020-07-01 to 2021-12-04, an extension of `website_visits`. Dates in `%d/%m/%y` format.
 
+## Other Hugging Face datasets
+
+These datasets of https://huggingface.co/skforecast are not in the `datasets` registry of skforecast, so `fetch_dataset` does not load them. Read them with `pandas.read_parquet` from their url.
+
++ `heapo_hourly`: hourly electricity consumption of 1,408 households with heat pumps in the canton of Zurich, Switzerland, from 2018-11-03 to 2024-03-21, with heat pump consumption, photovoltaic production, weather data and building metadata. url: https://huggingface.co/datasets/skforecast/heapo_hourly/resolve/main/heapo_hourly.parquet. Source: HEAPO dataset (https://doi.org/10.5281/zenodo.15056919), under CC BY 4.0. Hugging Face card: huggingface/heapo_hourly/README.md
+
 ## Licenses
 
-The BSD 3-Clause license of this repository covers its scripts and this README, not the datasets. Each dataset keeps the license or terms of use of its original source, linked in its `source`: check them before reusing it. For example, the data of the Building Data Genome Project 2 (`bdg2_*`) is under a Creative Commons Attribution-ShareAlike license (https://github.com/buds-lab/building-data-genome-project-2), and `europe_electricity_load` under CC BY 4.0. `m5` is distributed under the terms of the organizers of the M5 competition (https://github.com/Mcompetitions/M5-methods), for research and educational use, not under an open license.
+The BSD 3-Clause license of this repository covers its scripts and this README, not the datasets. Each dataset keeps the license or terms of use of its original source, linked in its `source`: check them before reusing it. For example, the data of the Building Data Genome Project 2 (`bdg2_*`) is under a Creative Commons Attribution-ShareAlike license (https://github.com/buds-lab/building-data-genome-project-2), `europe_electricity_load` and `heapo_hourly` under CC BY 4.0, and `ashrae_daily` under the terms of the Kaggle competition (https://www.kaggle.com/c/ashrae-energy-prediction/rules). `m5` is distributed under the terms of the organizers of the M5 competition (https://github.com/Mcompetitions/M5-methods), for research and educational use, not under an open license.
+
+## Hugging Face cards
+
+The datasets hosted on Hugging Face (https://huggingface.co/skforecast) keep a copy of their card (the `README.md` of the dataset on Hugging Face) in `huggingface/<dataset>/README.md`. Change the card here first, with a pull request, and then copy it to Hugging Face, so that both stay identical. The license declared in the card must be the one of the `Licenses` section.
 
 ## Changing the data
 
